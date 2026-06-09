@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-surface-border: var(--surface-border);
+
+  --color-purple-50: var(--purple-50);
+  --color-purple-100: var(--purple-100);
+  --color-purple-200: var(--purple-200);
+  --color-purple-300: var(--purple-300);
+  --color-purple-400: var(--purple-400);
+  --color-purple-500: var(--purple-500);
+  --color-purple-600: var(--purple-600);
+  --color-purple-glow: var(--purple-glow);
+
+  --color-severity-high: var(--severity-high);
+  --color-severity-med: var(--severity-med);
+  --color-severity-low: var(--severity-low);
+  --color-status-active: var(--status-active);
+  --color-status-open: var(--status-open);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --color-background: var(--surface-0);
+  --color-foreground: var(--text-primary);
+  --color-border: var(--surface-border);
+  --color-primary: var(--purple-400);
+  --color-primary-foreground: var(--purple-50);
+
+  /* Restored for DashboardPage Shadcn Components */
+  --color-card: #09090b;
+  --color-card-foreground: #fafafa;
+  --color-muted: #27272a;
+  --color-muted-foreground: #a1a1aa;
+  --color-destructive: #7f1d1d;
+  --color-destructive-foreground: #fafafa;
+}
+
+@layer base {
+  :root {
+    --surface-0: #0A0A0F;
+    --surface-1: #0F0F1A;
+    --surface-2: #141420;
+    --surface-3: #1A1A2E;
+    --surface-4: #1E1E35;
+    --surface-border: #252540;
+
+    --purple-50: #F3EEFF;
+    --purple-100: #E0D0FF;
+    --purple-200: #C4A8FF;
+    --purple-300: #A87EFF;
+    --purple-400: #8B5CF6;
+    --purple-500: #7C3AED;
+    --purple-600: #6D28D9;
+    --purple-glow: rgba(139, 92, 246, 0.25);
+
+    --severity-high: #FF4D6D;
+    --severity-med: #FF9F0A;
+    --severity-low: #30D158;
+    --status-active: #00C7BE;
+    --status-open: #FF9F0A;
+
+    --text-primary: #F0F0FF;
+    --text-secondary: #9090B0;
+    --text-tertiary: #5A5A7A;
+
+    /* Restored HSL variables explicitly used by Recharts in DashboardPage.tsx */
+    --primary: 262.1 83.3% 57.8%;
+    --muted-foreground: 240 5% 64.9%;
+    --card: 240 10% 3.9%;
+    --border: 240 3.7% 15.9%;
+    --foreground: 0 0% 98%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color-scheme: dark;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px !important;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+  }
+
+  h2, h3, h4, h5, h6, .font-serif {
+    font-family: 'DM Serif Display', serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  button, a, input, select, textarea, .transition-all {
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+@layer utilities {
+  .stagger-fade-in {
+    opacity: 0;
+    animation: staggerFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+}
+
+@keyframes staggerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 4px rgba(255, 77, 109, 0.15); }
+  50% { box-shadow: 0 0 10px rgba(255, 77, 109, 0.3); }
+  100% { box-shadow: 0 0 4px rgba(255, 77, 109, 0.15); }
+}

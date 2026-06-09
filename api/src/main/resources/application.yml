@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: logiq-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/logiq}
+    username: ${SPRING_DATASOURCE_USERNAME:logiq}
+    password: ${SPRING_DATASOURCE_PASSWORD:logiq_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  elasticsearch:
+    uris: ${LOGIQ_ELASTICSEARCH_URL:http://localhost:9200}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: logiq-api-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+server:
+  port: 8080
