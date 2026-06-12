@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { Activity, Filter, Search, Eye, Check } from 'lucide-react';
+import { Activity, Filter, Search, Eye } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import {
@@ -132,9 +132,7 @@ export function AlertsListPage() {
                     </TableCell>
                     <TableCell className="text-right align-middle">
                       <div className="flex items-center justify-end gap-2 pr-2">
-                        <button className="h-[28px] px-3 bg-surface-3 border border-surface-border rounded-[6px] text-[12px] font-sans font-medium text-text-secondary hover:text-text-primary hover:bg-surface-4 transition-colors flex items-center gap-1.5">
-                          <Check className="h-3 w-3" /> Acknowledge
-                        </button>
+
                         <Link to={`/alerts/${alert.id}`}>
                           <Button variant="ghost" size="icon" className="h-[28px] w-[28px] text-text-secondary hover:text-text-primary hover:bg-surface-3 rounded-[6px]">
                             <Eye className="h-4 w-4" />

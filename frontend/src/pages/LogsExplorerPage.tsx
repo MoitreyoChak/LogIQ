@@ -5,7 +5,7 @@ import { Input } from "../components/ui/input";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
 interface LogRecord {
@@ -13,6 +13,8 @@ interface LogRecord {
   service: string;
   severity: string;
   message: string;
+  traceId?: string;
+  spanId?: string;
   attributes?: Record<string, any>;
 }
 
@@ -31,7 +33,7 @@ export function LogsExplorerPage() {
   const { data: logs, isLoading, error } = useQuery({
     queryKey: ["logs", searchParams.toString()],
     queryFn: async () => {
-      const res = await fetch("http://localhost:8080/api/v1/logs/search", {
+      const res = await fetch("/api/v1/logs/search", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -138,6 +140,14 @@ export function LogsExplorerPage() {
                   className="text-foreground flex-1"
                   dangerouslySetInnerHTML={{ __html: log.message }}
                 />
+                {log.traceId && (
+                  <Link 
+                    to={`/traces/${log.traceId}`}
+                    className="ml-2 text-xs px-2 py-1 bg-surface-1 hover:bg-surface-2 text-violet-400 rounded-md border border-surface-border whitespace-nowrap transition-colors"
+                  >
+                    View Trace
+                  </Link>
+                )}
               </div>
             ))}
           </div>

@@ -1,5 +1,6 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip } from 'recharts';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/card';
@@ -11,7 +12,7 @@ export function AlertDetailPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const { data: alert, isLoading } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['alert', id],
     queryFn: async () => {
       const res = await fetch(`/api/v1/alerts/${id}`);
@@ -22,7 +23,7 @@ export function AlertDetailPage() {
 
   const updateStatusMutation = useMutation({
     mutationFn: async (status: string) => {
-      const res = await fetch(`/api/v1/alerts/${id}`, {
+      const res = await fetch(`/api/v1/alerts/${id}/status`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status })
@@ -36,7 +37,11 @@ export function AlertDetailPage() {
   });
 
   if (isLoading) return <div className="p-12 animate-pulse text-2xl text-primary font-bold text-center">Loading alert details...</div>;
-  if (!alert) return <div className="p-8 text-muted-foreground">Alert not found.</div>;
+  if (!data?.alert) return <div className="p-8 text-muted-foreground">Alert not found.</div>;
+
+  const alert = data.alert;
+  const metrics = data.metricSeries || [];
+  const logs = data.recentErrors || [];
 
   return (
     <div className="space-y-6">
@@ -91,8 +96,8 @@ export function AlertDetailPage() {
                       <span className="font-medium">{alert.service}</span>
                     </div>
                     <div className="space-y-1">
-                      <span className="text-muted-foreground flex items-center gap-2"><Activity className="h-4 w-4"/> Rule ID</span>
-                      <span className="font-medium">{alert.rule?.id || 'N/A'}</span>
+                      <span className="text-muted-foreground flex items-center gap-2"><Activity className="h-4 w-4"/> Rule</span>
+                      <span className="font-medium">{alert.rule?.name || 'N/A'}</span>
                     </div>
                     <div className="space-y-1">
                       <span className="text-muted-foreground flex items-center gap-2"><Clock className="h-4 w-4"/> Triggered At</span>
@@ -101,17 +106,57 @@ export function AlertDetailPage() {
                   </div>
                 </CardContent>
               </Card>
-              <div className="h-64 rounded-xl border bg-card flex items-center justify-center text-muted-foreground">
-                <p>[ Metric Visualization Chart Placeholder ]</p>
+              <div className="h-64 rounded-xl border bg-card p-4">
+                {metrics.length > 0 ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={metrics} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                      <defs>
+                        <linearGradient id="colorMetrics" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                          <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+                      <XAxis 
+                        dataKey="timestampMs" 
+                        tickFormatter={(unixTime: number) => new Date(unixTime).toLocaleTimeString()}
+                        stroke="#888888"
+                        fontSize={12}
+                      />
+                      <YAxis stroke="#888888" fontSize={12} />
+                      <RechartsTooltip 
+                        labelFormatter={(label) => new Date(label).toLocaleString()}
+                        contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
+                        itemStyle={{ color: 'hsl(var(--foreground))' }}
+                      />
+                      <Area type="monotone" dataKey="value" stroke="hsl(var(--primary))" strokeWidth={2} fillOpacity={1} fill="url(#colorMetrics)" />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="flex h-full items-center justify-center text-muted-foreground">No metrics available</div>
+                )}
               </div>
             </TabsContent>
-            <TabsContent value="logs" className="pt-4">
+            <TabsContent value="logs" className="pt-4 space-y-4">
+              <div className="flex justify-end">
+                <Button variant="outline" size="sm" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full" asChild>
+                  <Link to={`/logs?service=${alert.service}&startTime=${alert.createdAt - 5*60000}&endTime=${alert.createdAt + 5*60000}`}>
+                    Investigate in Logs Explorer
+                  </Link>
+                </Button>
+              </div>
               <Card className="bg-black text-slate-300 font-mono text-sm">
-                <CardContent className="p-4 space-y-2">
-                  <div className="flex gap-4 opacity-70"><span className="text-slate-500">12:44:59</span><span className="text-blue-400">INFO</span><span>payment-api</span><span>Starting transaction...</span></div>
-                  <div className="flex gap-4"><span className="text-slate-500">12:45:01</span><span className="text-red-400">ERROR</span><span>payment-api</span><span>Connection timeout while calling Stripe API</span></div>
-                  <div className="flex gap-4 opacity-70"><span className="text-slate-500">12:45:02</span><span className="text-yellow-400">WARN</span><span>payment-api</span><span>Retrying connection (1/3)</span></div>
-                  <div className="flex gap-4"><span className="text-slate-500">12:45:05</span><span className="text-red-400">ERROR</span><span>payment-api</span><span>Max retries exceeded for transaction</span></div>
+                <CardContent className="p-4 space-y-2 max-h-96 overflow-y-auto">
+                  {logs.length > 0 ? logs.map((log: any, i: number) => (
+                    <div key={i} className="flex gap-4">
+                      <span className="text-slate-500 whitespace-nowrap">{new Date(log.timestampMs).toLocaleTimeString()}</span>
+                      <span className="text-red-400">{log.severity}</span>
+                      <span className="text-blue-300">{log.service}</span>
+                      <span>{log.message}</span>
+                    </div>
+                  )) : (
+                    <div className="text-muted-foreground">No recent error logs found.</div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>

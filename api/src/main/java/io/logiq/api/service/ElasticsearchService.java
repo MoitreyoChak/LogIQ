@@ -118,6 +118,9 @@ public class ElasticsearchService {
                     res.setMessage(source.get("message") != null ? source.get("message").toString() : null);
                 }
                 
+                res.setTraceId(source.get("trace_id") != null ? source.get("trace_id").toString() : null);
+                res.setSpanId(source.get("span_id") != null ? source.get("span_id").toString() : null);
+                
                 if (source.get("attributes") instanceof Map) {
                     res.setAttributes((Map<String, Object>) source.get("attributes"));
                 }
@@ -132,5 +135,14 @@ public class ElasticsearchService {
             }
             throw e;
         }
+    }
+    public List<LogSearchResponse> getRecentErrors(long tenantId, String service, long timestampMs) throws IOException {
+        LogSearchRequest req = new LogSearchRequest();
+        req.setService(service);
+        req.setSeverity("ERROR");
+        req.setStartTimeMs(timestampMs - 60000);
+        req.setEndTimeMs(timestampMs + 60000);
+        req.setSize(50);
+        return searchLogs(tenantId, req);
     }
 }

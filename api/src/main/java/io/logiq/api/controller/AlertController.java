@@ -13,9 +13,11 @@ import java.util.List;
 public class AlertController {
 
     private final AlertRepository alertRepository;
+    private final io.logiq.api.service.AlertDetailService alertDetailService;
 
-    public AlertController(AlertRepository alertRepository) {
+    public AlertController(AlertRepository alertRepository, io.logiq.api.service.AlertDetailService alertDetailService) {
         this.alertRepository = alertRepository;
+        this.alertDetailService = alertDetailService;
     }
 
     private Long getTenantId() {
@@ -29,5 +31,23 @@ public class AlertController {
                 // Sort by createdAt descending
                 .sorted((a1, a2) -> Long.compare(a2.getCreatedAt(), a1.getCreatedAt()))
                 .toList();
+    }
+
+    @org.springframework.web.bind.annotation.GetMapping("/{id}")
+    public io.logiq.api.dto.AlertDetailResponse getAlert(@org.springframework.web.bind.annotation.PathVariable Long id) {
+        return alertDetailService.getAlertDetail(getTenantId(), id);
+    }
+
+    @org.springframework.web.bind.annotation.PutMapping("/{id}/status")
+    public Alert updateStatus(@org.springframework.web.bind.annotation.PathVariable Long id, 
+                              @org.springframework.web.bind.annotation.RequestBody java.util.Map<String, String> body) {
+        Alert alert = alertRepository.findById(id)
+                .filter(a -> a.getTenantId().equals(getTenantId()))
+                .orElseThrow(() -> new IllegalArgumentException("Alert not found"));
+        if (body.containsKey("status")) {
+            alert.setStatus(body.get("status"));
+            return alertRepository.save(alert);
+        }
+        return alert;
     }
 }

@@ -28,7 +28,7 @@ export function Sidebar() {
             to={item.path}
             className={({ isActive }) =>
               cn(
-                "relative flex items-center gap-3 px-[16px] min-h-[44px] text-[18px] font-sans font-medium transition-all group overflow-hidden rounded-[8px]",
+                "relative flex items-center gap-3 px-[16px] min-h-[44px] text-[18px] font-serif font-medium transition-all group overflow-hidden rounded-[8px]",
                 isActive 
                   ? "bg-surface-4 text-purple-200" 
                   : "text-text-secondary hover:text-text-primary hover:bg-surface-3"

@@ -11,6 +11,7 @@ import { AlertDetailPage } from './pages/AlertDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { LogsExplorerPage } from './pages/LogsExplorerPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
+import { TraceWaterfallPage } from './pages/TraceWaterfallPage';
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ function App() {
             <Route path="alerts" element={<AlertsListPage />} />
             <Route path="alerts/:id" element={<AlertDetailPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="traces/:traceId" element={<TraceWaterfallPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

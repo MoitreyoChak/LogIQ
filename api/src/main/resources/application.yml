@@ -11,6 +11,8 @@ spring:
     show-sql: true
   elasticsearch:
     uris: ${LOGIQ_ELASTICSEARCH_URL:http://localhost:9200}
+  clickhouse:
+    url: ${LOGIQ_CLICKHOUSE_URL:jdbc:ch://localhost:8123/default}
   flyway:
     enabled: true
     baseline-on-migrate: true

@@ -20,10 +20,13 @@ public class SavedMetric {
     private String metric;
     @Column(nullable = false)
     private String field;
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     @Column(name = "group_by", nullable = false, columnDefinition = "jsonb")
     private String groupBy;
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     @Column(name = "time_range", columnDefinition = "jsonb")
     private String timeRange;
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private String filters;
     @Column(name = "created_at", insertable = false, updatable = false)

@@ -78,6 +78,12 @@ public class LogIQJob {
                     json.put("severity", element.severity);
                     json.put("message", element.message);
                     json.put("attributes", element.attributes);
+                    if (element.traceId != null && !element.traceId.isEmpty()) {
+                        json.put("trace_id", element.traceId);
+                    }
+                    if (element.spanId != null && !element.spanId.isEmpty()) {
+                        json.put("span_id", element.spanId);
+                    }
                     
                     IndexRequest request = Requests.indexRequest("logs-logiq")
                         .source(json);

@@ -9,6 +9,8 @@ public class LogEvent implements Serializable {
     public String service;
     public String severity;
     public String message;
+    public String traceId;
+    public String spanId;
     public Map<String, String> attributes;
 
     @Override
@@ -19,6 +21,8 @@ public class LogEvent implements Serializable {
                 ", service='" + service + '\'' +
                 ", severity='" + severity + '\'' +
                 ", message='" + message + '\'' +
+                ", traceId='" + traceId + '\'' +
+                ", spanId='" + spanId + '\'' +
                 '}';
     }
 }

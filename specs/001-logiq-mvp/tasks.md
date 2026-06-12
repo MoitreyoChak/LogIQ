@@ -413,7 +413,7 @@
 ## Phase 3 — Alert Detail Composite View
 
 ### T036 — Implement ClickHouse Metric Fetcher
-- [ ] T036 [P] [US3] Add `getMetricSeries` to `ClickHouseService.java`
+- [x] T036 [P] [US3] Add `getMetricSeries` to `ClickHouseService.java`
 **Phase:** 3
 **Description:** Query ClickHouse for time-series data to populate the alert detail metric chart.
 **Acceptance criteria:**
@@ -423,7 +423,7 @@
 **Effort:** S
 
 ### T037 — Implement ES Recent Errors Fetcher
-- [ ] T037 [P] [US3] Add `getRecentErrors` to `ElasticsearchService.java`
+- [x] T037 [P] [US3] Add `getRecentErrors` to `ElasticsearchService.java`
 **Phase:** 3
 **Description:** Fetch a limited number of error logs that occurred around the time the alert fired.
 **Acceptance criteria:**
@@ -433,7 +433,7 @@
 **Effort:** S
 
 ### T038 — Implement AlertDetailService Fan-out
-- [ ] T038 [US3] Implement `api/src/main/java/io/logiq/api/service/AlertDetailService.java`
+- [x] T038 [US3] Implement `api/src/main/java/io/logiq/api/service/AlertDetailService.java`
 **Phase:** 3
 **Description:** Use `CompletableFuture.allOf` with a dedicated 50-thread I/O executor to fetch DB metadata, ClickHouse metrics, and ES logs in parallel.
 **Acceptance criteria:**
@@ -444,7 +444,7 @@
 **Effort:** M
 
 ### T039 — Update AlertController for Detail Composite
-- [ ] T039 [US3] Update `AlertController.getById`
+- [x] T039 [US3] Update `AlertController.getById`
 **Phase:** 3
 **Description:** Switch the controller to use the new `AlertDetailService` composite response instead of just Postgres data.
 **Acceptance criteria:**
@@ -454,7 +454,7 @@
 **Effort:** S
 
 ### T040 — Build Composite AlertDetailPage UI
-- [ ] T040 [US3] Update `AlertDetailPage.tsx`
+- [x] T040 [US3] Update `AlertDetailPage.tsx`
 **Phase:** 3
 **Description:** Render the Recharts metric chart, list of related logs, and the "Investigate in Logs Explorer" handoff link.
 **Acceptance criteria:**
@@ -467,7 +467,7 @@
 ## Phase 4 — Analytics Dashboard
 
 ### T041 — Implement QueryBuilderService Core
-- [ ] T041 [US4] Implement `api/src/main/java/io/logiq/api/service/QueryBuilderService.java`
+- [x] T041 [US4] Implement `api/src/main/java/io/logiq/api/service/QueryBuilderService.java`
 **Phase:** 4
 **Description:** Build the safe SQL generation logic against ClickHouse, heavily relying on whitelisted constants for metrics, fields, and operators.
 **Acceptance criteria:**
@@ -478,7 +478,7 @@
 **Effort:** L
 
 ### T042 — Implement AnalyticsController
-- [ ] T042 [US4] Implement `api/src/main/java/io/logiq/api/controller/AnalyticsController.java`
+- [x] T042 [US4] Implement `api/src/main/java/io/logiq/api/controller/AnalyticsController.java`
 **Phase:** 4
 **Description:** Expose endpoints for `/query` (executing ad-hoc analytics), `/metrics` (saving a query), and listing saved queries.
 **Acceptance criteria:**
@@ -488,7 +488,7 @@
 **Effort:** M
 
 ### T043 — Build AnalyticsPage UI
-- [ ] T043 [US4] Build `AnalyticsPage.tsx` in `frontend/src/pages/`
+- [x] T043 [US4] Build `AnalyticsPage.tsx` in `frontend/src/pages/`
 **Phase:** 4
 **Description:** Create the frontend query builder form (metric, field, group-bys, filters) and render results via Recharts.
 **Acceptance criteria:**
@@ -499,7 +499,7 @@
 **Effort:** L
 
 ### T043a — Build Service Health Dashboard UI
-- [ ] T043a [US6] Build `ServiceHealthPage.tsx` in `frontend/src/pages/`
+- [x] T043a [US6] Build `ServiceHealthPage.tsx` in `frontend/src/pages/`
 **Phase:** 4
 **Description:** A focused operational dashboard showing one tile per registered service with its current health (OK / Degraded / No data), auto-refreshing. This is CUSTOMER-SERVICE health from `last_signal_received_at` — NOT LogIQ's own internal infra metrics, which per Article IX are monitored by a separate Prometheus/Grafana path to avoid a circular dependency. LogIQ's own `logiq-api` service, being dogfooded, already appears here like any other service.
 **Acceptance criteria:**
@@ -511,7 +511,7 @@
 **Effort:** S
 
 ### T044 — Write QueryBuilder Adversarial Tests
-- [ ] T044 [P] [US4] Write `QueryBuilderServiceTest.java`
+- [x] T044 [P] [US4] Write `QueryBuilderServiceTest.java`
 **Phase:** 4
 **Description:** Test the query builder against SQL injection attempts disguised as field names or operators.
 **Acceptance criteria:**
@@ -524,7 +524,7 @@
 ## Phase 5 — Trace Waterfall
 
 ### T045 — Implement Trace Span Fetcher
-- [ ] T045 [P] [US5] Add `getTraceSpans` to `ClickHouseService.java`
+- [x] T045 [P] [US5] Add `getTraceSpans` to `ClickHouseService.java`
 **Phase:** 5
 **Description:** Fetch all spans sharing a specific `trace_id`, ordered chronologically by `start_time`.
 **Acceptance criteria:**
@@ -534,7 +534,7 @@
 **Effort:** S
 
 ### T046 — Implement TraceController
-- [ ] T046 [US5] Implement `api/src/main/java/io/logiq/api/controller/TraceController.java`
+- [x] T046 [US5] Implement `api/src/main/java/io/logiq/api/controller/TraceController.java`
 **Phase:** 5
 **Description:** Expose the trace fetch API endpoint to the frontend.
 **Acceptance criteria:**
@@ -544,7 +544,7 @@
 **Effort:** S
 
 ### T047 — Build TraceWaterfallPage UI
-- [ ] T047 [US5] Build `TraceWaterfallPage.tsx` in `frontend/src/pages/`
+- [x] T047 [US5] Build `TraceWaterfallPage.tsx` in `frontend/src/pages/`
 **Phase:** 5
 **Description:** Implement the parent-child tree construction logic and render the horizontal Gantt-style timeline.
 **Acceptance criteria:**
@@ -555,7 +555,7 @@
 **Effort:** L
 
 ### T048 — Link Logs to Traces
-- [ ] T048 [US5] Update `LogsExplorerPage.tsx`
+- [x] T048 [US5] Update `LogsExplorerPage.tsx`
 **Phase:** 5
 **Description:** Turn `trace_id` fields in log search results into clickable links targeting the new Trace Waterfall page.
 **Acceptance criteria:**
